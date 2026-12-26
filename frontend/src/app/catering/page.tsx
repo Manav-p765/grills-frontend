@@ -230,7 +230,7 @@ export default async function CateringPage(): Promise<ReactNode> {
                         <Icon name="phone" size={24} />
                       </div>
                       <div>
-                        <Heading level={4} visualLevel="h4">Direct Catering &amp; Events Line</Heading>
+                        <Heading level={3} visualLevel="h4">Direct Catering &amp; Events Line</Heading>
                         <a href={EVENTS_CATERING_PHONE_HREF} className="text-brand-primary font-bold text-lg hover:underline">
                           {EVENTS_CATERING_PHONE_DISPLAY}
                         </a>
@@ -242,7 +242,7 @@ export default async function CateringPage(): Promise<ReactNode> {
                         <Icon name="mail" size={24} />
                       </div>
                       <div className="min-w-0">
-                        <Heading level={4} visualLevel="h4">Email Inquiries</Heading>
+                        <Heading level={3} visualLevel="h4">Email Inquiries</Heading>
                         <a
                           href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent('Catering Inquiry - Grill on the Green')}`}
                           className="text-brand-primary font-bold text-base sm:text-lg hover:underline break-all"
@@ -260,7 +260,7 @@ export default async function CateringPage(): Promise<ReactNode> {
                         </svg>
                       </div>
                       <div>
-                        <Heading level={4} visualLevel="h4">Venue Location</Heading>
+                        <Heading level={3} visualLevel="h4">Venue Location</Heading>
                         <Text tone="muted" size="body-sm">
                           5031 Alamo Street, Simi Valley, CA 93063 (Simi Hills Golf Course)
                         </Text>
