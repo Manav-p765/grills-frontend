@@ -71,7 +71,7 @@ export default async function ContactPage(): Promise<ReactNode> {
         <Container>
           <div className="grid gap-8 lg:grid-cols-2 items-start">
             {/* Left Column: Location & Hours Table */}
-            <AnimatedReveal>
+            <AnimatedReveal className="min-w-0">
               <div className="flex flex-col gap-8">
                 {/* Find Us Card */}
                 <div className="flex flex-col gap-3">
@@ -96,7 +96,7 @@ export default async function ContactPage(): Promise<ReactNode> {
             </AnimatedReveal>
 
             {/* Right Column: Google Map, Live Music & Musicians Card */}
-            <AnimatedReveal delay={0.2}>
+            <AnimatedReveal delay={0.2} className="min-w-0">
               <div className="flex flex-col gap-8">
                 {/* Google Map Listing */}
                 <div className="flex flex-col gap-3">
@@ -159,7 +159,7 @@ export default async function ContactPage(): Promise<ReactNode> {
                       </div>
                     </div>
 
-                    <div className="pt-2 flex items-center justify-between gap-4 border-t border-border/60">
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border/60">
                       <span className="text-caption text-ink-subtle">
                         No cover charge &middot; First-come patio seating
                       </span>
@@ -201,7 +201,7 @@ export default async function ContactPage(): Promise<ReactNode> {
                           variant="primary"
                           size="md"
                           isExternal
-                          className="max-w-full whitespace-normal text-center leading-snug sm:whitespace-nowrap"
+                          className="max-w-full min-w-0 whitespace-normal text-center leading-snug sm:whitespace-nowrap"
                         >
                           Email: {OFFICIAL_EMAIL}
                         </LinkButton>
