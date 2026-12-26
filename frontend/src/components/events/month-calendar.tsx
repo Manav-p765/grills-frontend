@@ -6,6 +6,7 @@ import { Container } from '@/components/layout/container';
 import { Section } from '@/components/layout/section';
 import { AnimatedReveal } from '@/components/primitives/animated-reveal';
 import { Heading } from '@/components/primitives/heading';
+import { VisuallyHidden } from '@/components/primitives/visually-hidden';
 import { getBandProfileForEvent } from '@/lib/band-schedule';
 import type { BandProfile } from '@/lib/band-schedule';
 import { parsePacificDate } from '@/lib/datetime';
@@ -226,19 +227,17 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                     type="button"
                     onClick={handlePrevMonth}
                     className="px-3 py-1.5 rounded-xl border border-border bg-surface font-bold text-body-sm text-ink hover:border-brand-primary hover:text-brand-primary transition-all cursor-pointer shadow-xs active:scale-95"
-                    title="Previous month"
-                    aria-label="Previous month"
                   >
-                    ‹ Prev
+                    <span aria-hidden="true">‹ </span>Prev
+                    <VisuallyHidden> month</VisuallyHidden>
                   </button>
                   <button
                     type="button"
                     onClick={handleNextMonth}
                     className="px-3 py-1.5 rounded-xl border border-border bg-surface font-bold text-body-sm text-ink hover:border-brand-primary hover:text-brand-primary transition-all cursor-pointer shadow-xs active:scale-95"
-                    title="Next month"
-                    aria-label="Next month"
                   >
-                    Next ›
+                    Next<VisuallyHidden> month</VisuallyHidden>
+                    <span aria-hidden="true"> ›</span>
                   </button>
                 </div>
               </div>
