@@ -242,7 +242,7 @@ export function InstagramFeed({
                 href={post.permalink}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={post.caption || `View Instagram post by @${block.handle}`}
+                aria-label={`${isReel ? 'Watch Reel' : 'View Post'}: ${post.caption || `Instagram post by @${block.handle}`} (opens in a new tab)`}
                 className="group relative block aspect-square overflow-hidden rounded-xl border border-border/80 bg-surface-sunken shadow-xs transition-all duration-300 hover:scale-[1.03] hover:shadow-md hover:border-brand-primary/40"
               >
                 <Image
@@ -255,7 +255,7 @@ export function InstagramFeed({
 
 
                 {/* Hover Scrim with Instagram Branding & Caption */}
-                <div className="absolute inset-0 z-10 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <div className="absolute inset-0 z-10 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                   <div className="flex items-center gap-1.5 text-white mb-1">
                     <Icon name="instagram" size={16} />
                     <span className="text-[11px] font-bold uppercase tracking-wider">
