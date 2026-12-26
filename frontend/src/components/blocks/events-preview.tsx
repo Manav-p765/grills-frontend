@@ -217,7 +217,7 @@ export function EventsPreview({
                               ? 'bg-brand-primary text-white font-bold shadow-md scale-105'
                               : hasEvent
                                 ? 'bg-accent/20 text-ink font-bold border border-accent hover:bg-accent/30 hover:scale-105 cursor-pointer'
-                                : 'text-ink-muted/50 cursor-default'
+                                : 'text-ink-muted cursor-default'
                           }`}
                           aria-label={`${monthLabel} ${dayNumber}${hasEvent ? ' (Event scheduled)' : ''}`}
                         >
