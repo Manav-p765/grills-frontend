@@ -2,10 +2,12 @@
 
 ## Quick start
 
+Run these from the project root.
+
 ```powershell
-.\start-wordpress.ps1
-.\start-wordpress.ps1 -Admin
-.\start-wordpress.ps1 -Stop
+.\scripts\local-wordpress\start-wordpress.ps1
+.\scripts\local-wordpress\start-wordpress.ps1 -Admin
+.\scripts\local-wordpress\start-wordpress.ps1 -Stop
 ```
 
 Or double-click `start-wordpress.bat`.
@@ -17,15 +19,10 @@ Or double-click `start-wordpress.bat`.
 | REST | http://localhost:8885/wp-json/gotg/v1/home |
 | Login | `admin` / `admin` |
 
-One-click admin login:
-
-```text
-http://localhost:8885/?gotg_login=1&token=85db595dc94d97306fecd6924fadc27c2115079c117afd2f21bc3299e1b16c7d
-```
-
-This is handled by `cms/wp-content/mu-plugins/gotg-local-login.php`. It only
-works when WordPress is running as `local`, the request comes from loopback, and
-the token matches `GOTG_LOCAL_LOGIN_TOKEN` in `cms/wp-config.php`.
+`start-wordpress.ps1 -Admin` opens a one-click admin login, handled by
+`cms/wp-content/mu-plugins/gotg-local-login.php`. It only works when WordPress
+is running as `local`, the request comes from loopback, and the token matches
+`GOTG_LOCAL_LOGIN_TOKEN` in `cms/wp-config.php`. Never write the token here.
 
 ## Layout
 
@@ -34,9 +31,10 @@ Grill On the Green/
 |-- cms/                    WordPress backend served by Laragon
 |-- frontend/               Next.js frontend
 |-- tools/wp-cli.phar       WP-CLI
-|-- start-wordpress.ps1     Start/stop launcher
-|-- start-wordpress.bat     Double-click wrapper
-`-- wp.bat                  WP-CLI shortcut
+`-- scripts/local-wordpress/
+    |-- start-wordpress.ps1 Start/stop launcher
+    |-- start-wordpress.bat Double-click wrapper
+    `-- wp.bat              WP-CLI shortcut
 ```
 
 ## Laragon wiring
@@ -53,9 +51,9 @@ are not web-exposed.
 ## WP-CLI
 
 ```powershell
-.\wp.bat plugin list
-.\wp.bat user list
-.\wp.bat option get siteurl
+.\scripts\local-wordpress\wp.bat plugin list
+.\scripts\local-wordpress\wp.bat user list
+.\scripts\local-wordpress\wp.bat option get siteurl
 ```
 
 ## Database

@@ -1,17 +1,22 @@
 # AI Instructions
 
-This repository holds the **frontend and documentation** for Grill on the Green,
-a headless WordPress project.
+This repository holds the **frontend, backend code, and documentation** for
+Grill on the Green, a headless WordPress project.
 
 | Path | Contents |
 |---|---|
 | `frontend/` | Next.js 15 App Router application, TypeScript |
+| `cms/` | WordPress mu-plugins that define the content model and the REST API |
+| `scripts/local-wordpress/` | Launchers for running WordPress locally with Laragon |
 | `docs/` | The authoritative documentation set — see `docs/README.md` |
 
-The backend is a separate repository at `C:\Users\manav\Studio\grills`, governed
-by its own `AGENTS.md`. Open the multi-root workspace at
-`D:\work\grills\grills.code-workspace` to work across both. Never open only one
-folder — cross-repo consistency cannot be verified from a single root.
+The live WordPress runs on Hostinger. Files in `cms/` do not deploy themselves:
+after changing them, upload the changed files to the server by hand. See
+`docs/10-ENVIRONMENTS-DEPLOYMENT.md`.
+
+Older documents name a separate backend repository at
+`C:\Users\manav\Studio\grills`. It is no longer used; read those references as
+`cms/`.
 
 ## Authoritative Documents
 

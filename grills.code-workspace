@@ -1,7 +1,7 @@
 // grills.code-workspace
 //
-// Multi-root workspace joining the frontend/docs repo (D:\work\grills) with the
-// WordPress Studio backend site (C:\Users\manav\Studio\grills) so both halves of
+// Multi-root workspace showing the whole repo with the WordPress backend code
+// (cms/) as its own root, so both halves of
 // the project are editable, searchable, and indexed in a single VS Code window.
 {
   "folders": [
@@ -10,8 +10,8 @@
       "name": "grills (frontend + docs)"
     },
     {
-      "path": "C:\\Users\\manav\\Studio\\grills",
-      "name": "grills-wp (backend)"
+      "path": "cms",
+      "name": "cms (WordPress backend)"
     }
   ],
 

@@ -30,7 +30,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$Root       = $PSScriptRoot
+$Root       = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $CmsDir     = Join-Path $Root 'cms'
 $WpCli      = Join-Path $Root 'tools\wp-cli.phar'
 $LaragonBin = 'C:\laragon\bin'
