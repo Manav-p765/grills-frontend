@@ -30,6 +30,8 @@ interface ActiveBandPreview {
   y: number;
   alignRight: boolean;
   showAbove: boolean;
+  /** Opened by click or keyboard: holds focus until closed. */
+  isPinned: boolean;
 }
 
 export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
@@ -39,6 +41,10 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
   const [selectedBandFilter, setSelectedBandFilter] = useState<string>('all');
   const [activePreview, setActivePreview] = useState<ActiveBandPreview | null>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const isPinned = activePreview?.isPinned ?? false;
 
   function handlePrevMonth(): void {
     setActivePreview(null);
@@ -66,16 +72,55 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
     setCurrentYear(year);
   }
 
-  // Close floating popover when clicking outside or pressing Escape
+  function closePopup(): void {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    setActivePreview(null);
+    if (isPinned) {
+      triggerRef.current?.focus();
+    }
+  }
+
+  // A hover preview only needs Escape. A pinned pop-up also takes focus, keeps
+  // Tab on its one control, and closes on an outside press.
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
+    if (activePreview === null) {
+      return;
+    }
+    function handleKeyDown(e: KeyboardEvent): void {
       if (e.key === 'Escape') {
+        setActivePreview(null);
+        if (isPinned) {
+          triggerRef.current?.focus();
+        }
+      } else if (e.key === 'Tab' && isPinned) {
+        e.preventDefault();
+        closeButtonRef.current?.focus();
+      }
+    }
+    function handlePointerDown(e: PointerEvent): void {
+      if (
+        isPinned &&
+        e.target instanceof Node &&
+        popupRef.current?.contains(e.target) !== true
+      ) {
         setActivePreview(null);
       }
     }
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    window.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [activePreview, isPinned]);
+
+  useEffect(() => {
+    if (isPinned) {
+      closeButtonRef.current?.focus();
+    }
+  }, [isPinned]);
 
   // Map dates to events strictly using Pacific calendar parts (immune to visitor timezone shifts)
   const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
@@ -96,7 +141,10 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
   ];
   const monthName = monthNames[currentMonth] || 'November';
 
-  const handleBandHover = (evt: EventItem, e: React.MouseEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
+  const showPopup = (evt: EventItem, trigger: HTMLButtonElement, pin: boolean): void => {
+    if (isPinned && !pin) {
+      return;
+    }
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
@@ -109,10 +157,11 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
 
     const timeStr = isLineDancing ? 'Wednesday Evenings' : '6:00 PM – 9:00 PM';
 
-    const rect = e.currentTarget.getBoundingClientRect();
+    const rect = trigger.getBoundingClientRect();
     const alignRight = rect.left + 350 > window.innerWidth;
     const showAbove = rect.bottom + 360 > window.innerHeight;
 
+    triggerRef.current = trigger;
     setActivePreview({
       evt,
       bandName,
@@ -125,10 +174,14 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
       y: showAbove ? rect.top : rect.bottom,
       alignRight,
       showAbove,
+      isPinned: pin,
     });
   };
 
-  const handleBandLeave = () => {
+  const handleBandLeave = (): void => {
+    if (isPinned) {
+      return;
+    }
     hoverTimeoutRef.current = setTimeout(() => {
       setActivePreview(null);
     }, 300);
@@ -383,14 +436,14 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                               <button
                                 type="button"
                                 key={evt.id}
+                                aria-haspopup="dialog"
                                 onClick={(e) => {
-                                  e.preventDefault();
-                                  handleBandHover(evt, e);
+                                  showPopup(evt, e.currentTarget, true);
                                 }}
-                                onMouseEnter={(e) => handleBandHover(evt, e)}
+                                onMouseEnter={(e) => {
+                                  showPopup(evt, e.currentTarget, false);
+                                }}
                                 onMouseLeave={handleBandLeave}
-                                onFocus={(e) => handleBandHover(evt, e)}
-                                onBlur={handleBandLeave}
                                 className={`group relative block w-full text-left rounded-lg px-2 py-1.5 transition-all duration-200 cursor-pointer shadow-xs border ${
                                   profile.colorClasses.bg
                                 } ${profile.colorClasses.border} ${profile.colorClasses.hoverBorder} ${
@@ -442,8 +495,11 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
         {/* Floating Concert Info Popover (Clean Typography - Zero Dummy Images) */}
         {activePreview ? (
           <div
+            ref={popupRef}
             role="dialog"
-            aria-label={`${activePreview.bandName} Live Performance Details`}
+            aria-modal={isPinned}
+            aria-labelledby="event-popup-title"
+            aria-describedby="event-popup-details"
             onMouseEnter={handlePreviewEnter}
             onMouseLeave={handleBandLeave}
             style={{
@@ -468,10 +524,11 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-[#16120e] via-[#16120e]/40 to-transparent" />
                 <button
+                  ref={closeButtonRef}
                   type="button"
-                  onClick={() => setActivePreview(null)}
-                  className="absolute top-3 right-3 h-7 w-7 rounded-full bg-black/60 text-white/90 hover:bg-black/90 hover:text-white flex items-center justify-center text-xs font-bold transition-all cursor-pointer backdrop-blur-xs border border-white/20"
-                  title="Close"
+                  aria-label="Close event details"
+                  onClick={closePopup}
+                  className="absolute top-3 right-3 size-8 rounded-full bg-black/60 text-white/90 hover:bg-black/90 hover:text-white flex items-center justify-center text-xs font-bold transition-all cursor-pointer backdrop-blur-xs border border-white/20"
                 >
                   ✕
                 </button>
@@ -497,10 +554,11 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                   {activePreview.profile.id === 'line-dancing' ? 'Weekly Patio Event' : 'Live Patio Concert'}
                 </span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
-                  onClick={() => setActivePreview(null)}
-                  className="h-6 w-6 rounded-full bg-white/10 text-white/80 hover:bg-white/20 hover:text-white flex items-center justify-center text-xs font-bold transition-all cursor-pointer"
-                  title="Close"
+                  aria-label="Close event details"
+                  onClick={closePopup}
+                  className="size-8 rounded-full bg-white/10 text-white/80 hover:bg-white/20 hover:text-white flex items-center justify-center text-xs font-bold transition-all cursor-pointer"
                 >
                   ✕
                 </button>
@@ -512,14 +570,15 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
               <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                 {activePreview.dateStr}
               </span>
-              <h4 className="font-display text-xl font-bold text-white leading-tight mt-0.5">
+              <h3 id="event-popup-title" className="font-display text-xl font-bold text-white leading-tight mt-0.5">
                 {activePreview.bandName}
-              </h4>
+              </h3>
               <p className="text-xs text-amber-200/90 font-medium mt-0.5">
                 {activePreview.genre}
               </p>
             </div>
 
+            <div id="event-popup-details" className="flex flex-col gap-3.5">
             {/* Timing & Stage Grid */}
             <div className="grid grid-cols-2 gap-2 text-[11px] py-2 border-y border-white/10">
               <div className="flex flex-col">
@@ -546,6 +605,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
               <span className="text-amber-300/90 font-semibold">
                 Heated Outdoor Seating
               </span>
+            </div>
             </div>
           </div>
         ) : null}
