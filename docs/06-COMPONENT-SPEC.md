@@ -36,6 +36,8 @@ a Server Component, and adding to this list requires review.
 | `ContactForm` | Form state, validation, submission |
 | `AnnouncementBar` | Dismissal persisted to `sessionStorage` |
 | `AddToCalendar` | Generates an `.ics` blob in the browser |
+| `MonthCalendar` | Month and band filters, event pop-up, focus management |
+| `CateringForm` | Form state, validation, submission |
 | `BackgroundVideo` | Play and pause state for the catering hero video |
 | `SectionNav` | Scroll-spy active state |
 
@@ -1143,6 +1145,24 @@ Accessibility: the video is decorative and hidden from screen readers. The 48px
 button is labelled "Pause background video" or "Play background video" from the
 video's real state. With reduced motion on, the poster shows and nothing plays
 until the button is pressed.
+
+### `MonthCalendar`
+
+Purpose: Month grid on `/events` with month tabs, band filters, and an event
+pop-up.
+
+Accessibility:
+- Month and band buttons set `aria-pressed`.
+- Hovering an event shows a preview. Clicking it, or pressing Enter or Space,
+  opens the pop-up as a dialog and moves focus to its close button. Focusing an
+  event does not open anything.
+- While the dialog is open, Tab stays inside it. Escape and the close button
+  return focus to the event that opened it.
+- Calendar text is at least 12px and uses `--color-info`, `--color-warning`, and
+  `--color-danger` on light backgrounds. Do not use Tailwind `sky` or `amber`
+  text there: it fails 4.5:1.
+- Events hidden by a filter are shown on a plain background, not faded with
+  opacity, so they stay readable.
 
 ### `LegalPage`
 
