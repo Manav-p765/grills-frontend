@@ -319,7 +319,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                       <span aria-hidden="true">{opt.icon}</span>
                       <span>{opt.label}</span>
                       <span
-                        className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                        className={`ml-0.5 rounded-full px-1.5 text-xs font-bold ${
                           isActive ? 'bg-white/20 text-white' : 'bg-surface-sunken text-ink-muted'
                         }`}
                       >
@@ -347,7 +347,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                       >
                         {day}
                         {isWeekend ? (
-                          <span className="block text-[9px] font-semibold text-amber-600">
+                          <span className="block text-xs font-semibold text-danger">
                             Live Music
                           </span>
                         ) : null}
@@ -392,7 +392,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                               isFridayOrSaturday
                                 ? 'text-brand-primary bg-brand-primary/10 font-black'
                                 : isWednesday && dayEvents.length > 0
-                                  ? 'text-sky-600 bg-sky-500/15 font-black'
+                                  ? 'text-info bg-info-subtle font-black'
                                   : 'text-ink'
                             }`}
                           >
@@ -400,8 +400,8 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                           </span>
                           {dayEvents.length > 0 ? (
                             <span
-                              className={`text-[10px] uppercase font-bold flex items-center gap-1 ${
-                                isDayLineDancingOnly ? 'text-sky-600' : 'text-amber-600'
+                              className={`text-xs font-bold flex items-center gap-1 ${
+                                isDayLineDancingOnly ? 'text-info' : 'text-warning'
                               }`}
                             >
                               <span
@@ -419,7 +419,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                         </div>
 
                         {/* Event Pills (Pure Typography - No Dummy Images) */}
-                        <div className="flex flex-col gap-1.5 mt-1 overflow-y-auto max-h-[100px]">
+                        <div className="flex flex-col gap-1.5 mt-1">
                           {dayEvents.map((evt) => {
                             const profile = getBandProfileForEvent(evt);
                             const isLineDancing = profile.id === 'line-dancing';
@@ -445,15 +445,12 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                                 }}
                                 onMouseLeave={handleBandLeave}
                                 className={`group relative block w-full text-left rounded-lg px-2 py-1.5 transition-all duration-200 cursor-pointer shadow-xs border ${
-                                  profile.colorClasses.bg
-                                } ${profile.colorClasses.border} ${profile.colorClasses.hoverBorder} ${
-                                  profile.colorClasses.glow
-                                } ${isSelected ? 'ring-2 ring-amber-400 scale-[1.04]' : ''} ${
-                                  isDimmed ? 'opacity-30 grayscale' : 'opacity-100 hover:scale-[1.02]'
-                                }`}
-                                title={`${bandName} — Event details`}
+                                  isDimmed
+                                    ? 'border-border bg-surface-sunken'
+                                    : `${profile.colorClasses.bg} ${profile.colorClasses.border} ${profile.colorClasses.hoverBorder} ${profile.colorClasses.glow} hover:scale-[1.02]`
+                                } ${isSelected ? 'ring-2 ring-amber-400 scale-[1.04]' : ''}`}
                               >
-                                <div className="flex items-center justify-between gap-1">
+                                <div className="flex flex-col gap-0.5">
                                   <div className="flex items-center gap-1.5 min-w-0">
                                     <span className="relative flex h-1.5 w-1.5 shrink-0">
                                       <span
@@ -467,16 +464,23 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                                         }`}
                                       />
                                     </span>
-                                    <span className={`text-[11px] font-bold truncate ${profile.colorClasses.text}`}>
+                                    <span className={`text-xs font-bold ${isDimmed ? 'text-ink-muted' : profile.colorClasses.text}`}>
                                       {isLineDancing ? '💃' : '🎸'} {bandName}
                                     </span>
                                   </div>
                                   <span
-                                    className={`text-[9px] font-bold uppercase tracking-wider shrink-0 ${
-                                      isLineDancing ? 'text-sky-300' : 'text-amber-400/90'
+                                    className={`text-xs font-semibold ${
+                                      isDimmed
+                                        ? 'text-ink-muted'
+                                        : isLineDancing
+                                          ? 'text-sky-200'
+                                          : 'text-amber-200'
                                     }`}
                                   >
-                                    {isLineDancing ? 'Wed' : '6 PM'}
+                                    {isLineDancing ? 'Wed evening' : '6 PM'}
+                                    <VisuallyHidden>
+                                      , {monthName} {dayNumber}
+                                    </VisuallyHidden>
                                   </span>
                                 </div>
                               </button>
@@ -532,7 +536,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                 >
                   ✕
                 </button>
-                <span className="absolute bottom-2 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs text-amber-300 border border-amber-500/50 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                <span className="absolute bottom-2 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs text-amber-300 border border-amber-500/50 px-2.5 py-0.5 text-xs font-black uppercase tracking-wider">
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
                   Live Patio Concert
                 </span>
@@ -540,7 +544,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
             ) : (
               <div className="flex items-start justify-between gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-black uppercase tracking-wider ${
                     activePreview.profile.id === 'line-dancing'
                       ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
                       : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
@@ -567,7 +571,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
 
             {/* Band Name & Date */}
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
                 {activePreview.dateStr}
               </span>
               <h3 id="event-popup-title" className="font-display text-xl font-bold text-white leading-tight mt-0.5">
@@ -580,15 +584,15 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
 
             <div id="event-popup-details" className="flex flex-col gap-3.5">
             {/* Timing & Stage Grid */}
-            <div className="grid grid-cols-2 gap-2 text-[11px] py-2 border-y border-white/10">
+            <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-white/10">
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-amber-400">
+                <span className="text-xs uppercase font-bold text-amber-400">
                   {activePreview.profile.id === 'line-dancing' ? 'Schedule' : 'Showtime'}
                 </span>
                 <span className="font-bold text-white">{activePreview.timeStr}</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-bold text-amber-400">Location</span>
+                <span className="text-xs uppercase font-bold text-amber-400">Location</span>
                 <span className="font-bold text-white">{activePreview.stage}</span>
               </div>
             </div>
@@ -598,7 +602,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
             </p>
 
             {/* Footer Features */}
-            <div className="flex items-center justify-between pt-1 text-[11px]">
+            <div className="flex items-center justify-between pt-1 text-xs">
               <span className="font-bold text-emerald-400 flex items-center gap-1">
                 ✓ Free Admission
               </span>
