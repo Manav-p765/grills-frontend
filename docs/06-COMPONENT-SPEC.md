@@ -36,6 +36,7 @@ a Server Component, and adding to this list requires review.
 | `ContactForm` | Form state, validation, submission |
 | `AnnouncementBar` | Dismissal persisted to `sessionStorage` |
 | `AddToCalendar` | Generates an `.ics` blob in the browser |
+| `BackgroundVideo` | Play and pause state for the catering hero video |
 | `SectionNav` | Scroll-spy active state |
 
 ---
@@ -1129,6 +1130,19 @@ keyless placeholder panel that is itself the directions link, never a broken
 `<img>`.
 
 ---
+
+### `BackgroundVideo`
+
+Purpose: Muted looping video behind the catering hero, with a pause button
+(WCAG 2.2.2).
+
+Props: `src`, `fallbackSrc`, `poster`. Client Component. The parent is
+`relative` and supplies the content above it at `z-10`.
+
+Accessibility: the video is decorative and hidden from screen readers. The 48px
+button is labelled "Pause background video" or "Play background video" from the
+video's real state. With reduced motion on, the poster shows and nothing plays
+until the button is pressed.
 
 ### `LegalPage`
 

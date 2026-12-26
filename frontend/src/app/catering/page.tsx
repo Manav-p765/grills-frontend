@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import { BackgroundVideo } from '@/components/blocks/background-video';
 import { CateringForm } from '@/components/form/catering-form';
 import { Container } from '@/components/layout/container';
 import { PageShell } from '@/components/layout/page-shell';
@@ -90,27 +91,11 @@ export default async function CateringPage(): Promise<ReactNode> {
       <PageShell global={_global} currentPath="/catering">
         {/* Catering Hero (Synchronized dynamically with WordPress Headless CMS) */}
         <section className="relative overflow-hidden bg-black text-ink-inverse py-20 md:py-28 min-h-[60vh] flex items-center">
-          <div className="absolute inset-0 z-0">
-            {/* Poster image fallback immediately visible */}
-            <img
-              src={heroPoster}
-              alt={heroHeading}
-              className="absolute inset-0 h-full w-full object-cover opacity-80"
-            />
-            {/* High definition video banner */}
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster={heroPoster}
-              className="absolute inset-0 h-full w-full object-cover opacity-85"
-            >
-              <source src={heroVideo} type="video/mp4" />
-              <source src="/media/hero-broll.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-black/20 bg-gradient-to-b from-black/55 via-black/20 to-black/60" />
-          </div>
+          <BackgroundVideo
+            src={heroVideo}
+            fallbackSrc="/media/hero-broll.mp4"
+            poster={heroPoster}
+          />
           <Container>
             <AnimatedReveal>
               <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center gap-6 drop-shadow-md">
