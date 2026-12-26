@@ -7,6 +7,10 @@ import { Image } from '@/components/primitives/image';
 import { PriceList } from '@/components/primitives/price-list';
 import { Text } from '@/components/primitives/text';
 import { cn } from '@/lib/cn';
+import {
+  isRawOrUndercooked,
+  RAW_OR_UNDERCOOKED_LABEL,
+} from '@/lib/raw-or-undercooked';
 import type { DietaryColor, MenuItem, SpiceLevel } from '@/types/api';
 
 /*
@@ -43,6 +47,8 @@ export function MenuCard({
   variant = 'default',
   headingLevel = 4,
 }: MenuCardProps): ReactNode {
+  const showRawNotice = isRawOrUndercooked(item.slug);
+
   // Dynamic signature label tailored to the dish
   const signatureLabel = item.slug.includes('brisket')
     ? '🪵 14-Hour Oak Smoked'
@@ -85,6 +91,7 @@ export function MenuCard({
             <div className="flex items-center gap-2">
               <span className="font-bold text-ink group-hover:text-brand-primary transition-colors">
                 <Heading level={headingLevel} visualLevel="h4">
+                  {showRawNotice ? <span aria-hidden="true">*</span> : null}
                   {item.name}
                 </Heading>
               </span>
@@ -111,6 +118,13 @@ export function MenuCard({
                 {item.description}
               </Text>
             </div>
+          ) : null}
+
+          {showRawNotice ? (
+            <Text size="body-sm" weight="semibold" className="pt-2">
+              <span aria-hidden="true">*</span>
+              {RAW_OR_UNDERCOOKED_LABEL}
+            </Text>
           ) : null}
 
           {item.dietaryTags.length > 0 ? (

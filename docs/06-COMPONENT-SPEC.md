@@ -894,6 +894,9 @@ Accessibility:
 - Prices render through `PriceList`, which handles one or many variants.
 - Dietary tags render as a `<ul>` with `aria-label="Dietary information"`, one
   `Badge` per `<li>`.
+- Dishes listed in `src/data/raw-or-undercooked.json` show an asterisk before
+  the name and the line "May be served raw or undercooked". The asterisk is
+  hidden from screen readers; the written line carries the meaning.
 - `spiceLevel` other than `none` renders a flame `Icon` with a `title` of
   "Mild", "Medium", or "Hot" — never colour alone.
 - No interactive elements. The card is not clickable and must not receive focus.
