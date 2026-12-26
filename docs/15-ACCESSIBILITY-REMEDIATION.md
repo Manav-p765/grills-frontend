@@ -39,7 +39,7 @@ Checked on 2026-12-26 on localhost, using the live WordPress content.
 | 2 | Replaced the photo with a one-page PDF built from the live menu | The PDF has selectable text, headings, lists, a title, a language, and a described logo; all 37 dishes are present | `57eb5a9`, `64e8778` |
 | 3 | Added an asterisk and "May be served raw or undercooked" to nine dishes | The nine match the asterisks on the printed menu, read from an enlarged photo | `6fecef6`, `b20e2bb` |
 | 4 | Added a pause button to the catering video. With reduced motion on, the video does not start | Pause and play work by mouse and keyboard; the button label follows the video | `f1d1583` |
-| 5 | Darker calendar colours; all calendar text is at least 12px. Events hidden by a filter are no longer faded | Every text item measured at 4.5:1 or more, with and without a filter | `4023c1f` |
+| 5 | Darker calendar colours; all calendar text is at least 12px. Events hidden by a filter are no longer faded | Text on plain backgrounds measured at 4.5:1 or more, with and without a filter; text on the dark event buttons calculated from their colours, also above 4.5:1 | `4023c1f` |
 | 6 | Darker outlines on every form field | Measured 4.51:1 or more on Catering and Contact (3:1 needed) | `9b33874` |
 | 7 | Month and band buttons report the selected state (`aria-pressed`) | State follows each click | `aee521d` |
 | 8 | Opening an event moves focus to the pop-up's close button. Closing returns focus to the event | Tested Enter, Space, Tab, Escape, the close button, mouse hover, and clicking outside | `4a4914d` |
