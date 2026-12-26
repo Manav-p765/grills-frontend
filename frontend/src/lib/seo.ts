@@ -8,13 +8,13 @@ import type { GlobalData, SeoFields } from '@/types/api';
  * Twitter. Per-page values win; _global.seoDefaults fills the gaps.
  *
  * SITE_URL is the production origin, from NEXT_PUBLIC_SITE_URL (documented in
- * 10-ENVIRONMENTS-DEPLOYMENT.md §7); it defaults to https://example.com so a
+ * 10-ENVIRONMENTS-DEPLOYMENT.md §7); it defaults to the live domain so a
  * misconfigured build never emits localhost canonicals. Only a production
  * VERCEL_ENV is indexable — previews and local dev emit noindex.
  */
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com';
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.grillonthegreensimi.com';
 const IS_PRODUCTION = process.env.VERCEL_ENV === 'production';
 
 /** Absolute canonical for a path, https, no trailing slash, query stripped. */

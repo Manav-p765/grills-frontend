@@ -358,7 +358,7 @@ Canonical rules:
 import type { Metadata } from 'next';
 import type { GlobalData, SeoFields } from '@/types/api';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.grillonthegreensimi.com';
 const IS_PRODUCTION = process.env.VERCEL_ENV === 'production';
 
 export function buildMetadata(
@@ -457,7 +457,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 // frontend/src/app/robots.ts
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.grillonthegreensimi.com';
 const IS_PRODUCTION = process.env.VERCEL_ENV === 'production';
 
 export default function robots(): MetadataRoute.Robots {
