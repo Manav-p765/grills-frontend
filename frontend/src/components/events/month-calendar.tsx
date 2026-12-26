@@ -185,6 +185,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                   <button
                     type="button"
                     onClick={() => handleJumpMonth(9, 2026)} // October
+                    aria-pressed={currentMonth === 9 && currentYear === 2026}
                     className={`px-3 py-1.5 rounded-lg text-caption font-bold tracking-wider transition-all cursor-pointer ${
                       currentMonth === 9 && currentYear === 2026
                         ? 'bg-brand text-white shadow-xs'
@@ -196,6 +197,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                   <button
                     type="button"
                     onClick={() => handleJumpMonth(10, 2026)} // November
+                    aria-pressed={currentMonth === 10 && currentYear === 2026}
                     className={`px-3 py-1.5 rounded-lg text-caption font-bold tracking-wider transition-all cursor-pointer ${
                       currentMonth === 10 && currentYear === 2026
                         ? 'bg-brand text-white shadow-xs'
@@ -207,6 +209,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                   <button
                     type="button"
                     onClick={() => handleJumpMonth(11, 2026)} // December
+                    aria-pressed={currentMonth === 11 && currentYear === 2026}
                     className={`px-3 py-1.5 rounded-lg text-caption font-bold tracking-wider transition-all cursor-pointer ${
                       currentMonth === 11 && currentYear === 2026
                         ? 'bg-brand text-white shadow-xs'
@@ -254,13 +257,14 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                       key={opt.id}
                       type="button"
                       onClick={() => setSelectedBandFilter(opt.id)}
+                      aria-pressed={isActive}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-bold transition-all cursor-pointer border ${
                         isActive
                           ? 'bg-brand-primary text-white border-brand-primary shadow-xs scale-[1.02]'
                           : 'bg-surface text-ink-muted border-border hover:border-ink-muted hover:text-ink'
                       }`}
                     >
-                      <span>{opt.icon}</span>
+                      <span aria-hidden="true">{opt.icon}</span>
                       <span>{opt.label}</span>
                       <span
                         className={`ml-0.5 rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
