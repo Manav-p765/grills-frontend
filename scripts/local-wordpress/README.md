@@ -21,8 +21,7 @@ Or double-click `start-wordpress.bat`.
 
 `start-wordpress.ps1 -Admin` opens a one-click admin login, handled by
 `cms/wp-content/mu-plugins/gotg-local-login.php`. It only works when WordPress
-is running as `local`, the request comes from loopback, and the token matches
-`GOTG_LOCAL_LOGIN_TOKEN` in `cms/wp-config.php`. Never write the token here.
+is running as `local` and the token matches `GOTG_LOCAL_LOGIN_TOKEN` in `cms/wp-config.php`. Never write the token here.
 
 ## Layout
 

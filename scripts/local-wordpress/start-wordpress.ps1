@@ -40,8 +40,13 @@ $WebPort    = 8885
 $DbPort     = 3306
 $DbName     = 'grill_on_the_green'
 $DbUser     = 'root'
-$LoginToken = '85db595dc94d97306fecd6924fadc27c2115079c117afd2f21bc3299e1b16c7d'
-$AutoLogin  = "$SiteUrl/?gotg_login=1&token=$LoginToken"
+# The one-click login token lives only in cms/wp-config.php, which Git ignores.
+$LoginToken = $null
+$WpConfig   = Join-Path $CmsDir 'wp-config.php'
+if (Test-Path $WpConfig) {
+    $found = Select-String -Path $WpConfig -Pattern "GOTG_LOCAL_LOGIN_TOKEN['""]\s*,\s*['""]([^'""]+)" | Select-Object -First 1
+    if ($found) { $LoginToken = $found.Matches[0].Groups[1].Value }
+}
 
 function Write-Step { param($m) Write-Host "  ->  $m" -ForegroundColor Cyan }
 function Write-Ok   { param($m) Write-Host "  OK  $m" -ForegroundColor Green }
@@ -160,12 +165,20 @@ if (Test-Path $WpCli) {
     Pop-Location
 }
 
-$url = if ($Admin) { $AutoLogin } else { $SiteUrl + '/' }
+$url = $SiteUrl + '/'
+if ($Admin) {
+    if ($LoginToken) {
+        $url = "$SiteUrl/?gotg_login=1&token=$LoginToken"
+    } else {
+        Write-Warn 'GOTG_LOCAL_LOGIN_TOKEN is not set in cms/wp-config.php. Opening the normal login page.'
+        $url = "$SiteUrl/wp-admin/"
+    }
+}
 
 Write-Host ''
 Write-Host "  Site       $SiteUrl"                -ForegroundColor White
 Write-Host "  Admin      $SiteUrl/wp-admin/"      -ForegroundColor White
-Write-Host "  Auto login $AutoLogin"              -ForegroundColor White
+Write-Host "  Auto login run with -Admin"         -ForegroundColor White
 Write-Host "  REST       $SiteUrl/wp-json/gotg/v1/home" -ForegroundColor White
 Write-Host "  Login      admin / admin"           -ForegroundColor DarkGray
 Write-Host ''
