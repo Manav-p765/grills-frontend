@@ -31,6 +31,10 @@
 # Raw source media
 /assets/
 
+# Client source files: invoices, licensed fonts, artwork, call transcripts.
+# Kept on this machine only. This repository is public.
+/content/
+
 # OS/editor noise.
 Thumbs.db
 .DS_Store
