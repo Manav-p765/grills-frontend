@@ -12,8 +12,8 @@ import { LinkButton } from '@/components/primitives/link-button';
 import { Text } from '@/components/primitives/text';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getCatering } from '@/lib/api';
-import { getWpUploadUrl, normalizeMediaUrl, PUBLIC_WP_URL } from '@/lib/media';
-import { buildMetadata } from '@/lib/seo';
+import { getWpUploadUrl, normalizeMediaUrl } from '@/lib/media';
+import { buildMetadata, canonicalUrl } from '@/lib/seo';
 import {
   EVENTS_CATERING_PHONE_DISPLAY,
   EVENTS_CATERING_PHONE_HREF,
@@ -83,7 +83,7 @@ export default async function CateringPage(): Promise<ReactNode> {
           '@type': 'FoodEstablishment',
           name: 'Grill On the Green Catering',
           description: 'Full service and drop-off BBQ catering in Simi Valley, California.',
-          url: `${PUBLIC_WP_URL}/catering`,
+          url: canonicalUrl('/catering'),
           telephone: EVENTS_CATERING_PHONE_DISPLAY,
         }}
       />

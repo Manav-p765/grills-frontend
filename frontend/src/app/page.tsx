@@ -67,9 +67,8 @@ export default async function HomePage(): Promise<ReactNode> {
     .map((block) => {
       if (block.type === 'hero') {
         const rawUrl = block.videoUrl && block.videoUrl !== '' ? block.videoUrl : '/media/hero-broll.mp4';
-        const normalizedUrl = normalizeMediaUrl(rawUrl);
-        // Dynamically play whatever video is selected in WordPress CMS
-        const videoUrl = normalizedUrl ? normalizedUrl.replace(/\.mov$/i, '.mp4') : '/media/hero-broll.mp4';
+        // Play whatever video is selected in WordPress; Hero falls back on error
+        const videoUrl = normalizeMediaUrl(rawUrl);
 
         return {
           ...block,

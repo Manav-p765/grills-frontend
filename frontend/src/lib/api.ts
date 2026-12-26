@@ -9,6 +9,7 @@ import {
   OFFICIAL_PHONE_HREF,
   sanitizeContactPayload,
 } from '@/lib/site-contact';
+import { DEFAULT_WP_URL, resolveWpUrl } from '@/lib/wordpress';
 import type {
   AboutResponse,
   ApiError,
@@ -25,12 +26,11 @@ import type {
  * assigns it (04-API-CONTRACT.md §1.1). Server-only by construction.
  */
 
-const ENV_WP_BASE = process.env.WP_API_BASE_URL;
-const WP_API_BASE =
-  ENV_WP_BASE !== undefined && ENV_WP_BASE !== ''
-    ? ENV_WP_BASE
-    : 'https://grills.launchpreview.live';
-const FALLBACK_WP_API_BASE = 'https://grills.launchpreview.live';
+const WP_API_BASE = resolveWpUrl(process.env.WP_API_BASE_URL);
+const FALLBACK_WP_API_BASE = DEFAULT_WP_URL;
+
+/** Per-attempt limit. Shared hosting can take several seconds when cold. */
+const REQUEST_TIMEOUT_MS = 10_000;
 
 interface EndpointConfig {
   readonly path: string;
@@ -70,26 +70,18 @@ function isApiError(value: unknown): value is ApiError {
 
 /**
  * Fetches and types one endpoint payload with automatic ISR Edge caching
- * and a 3.5s timeout to guarantee instant page transitions.
+ * and a per-attempt timeout. Pages are statically regenerated, so visitors are
+ * served the cached page while this runs.
  */
 async function fetchEndpoint<T>({
   path,
   tag,
   revalidate,
 }: EndpointConfig): Promise<T> {
-  if (!WP_API_BASE) {
-    if (memoryCache.has(path)) {
-      return memoryCache.get(path) as T;
-    }
-    throw new Error('WP_API_BASE_URL is not set');
-  }
-
   const isProduction = process.env.NODE_ENV === 'production';
 
   const fetchOptions: RequestInit = {
     headers: { Accept: 'application/json' },
-    // 3.5-second timeout ensures a slow WordPress host never freezes user routing
-    signal: AbortSignal.timeout(3500),
   };
 
   if (isProduction) {
@@ -106,20 +98,27 @@ async function fetchEndpoint<T>({
     };
   }
 
+  // A fresh signal per attempt: a timed-out primary must not abort the fallback.
+  const request = (base: string): Promise<Response> =>
+    fetch(`${base}/wp-json/gotg/v1/${path}`, {
+      ...fetchOptions,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+
   try {
     let response: Response;
     try {
-      response = await fetch(`${WP_API_BASE}/wp-json/gotg/v1/${path}`, fetchOptions);
+      response = await request(WP_API_BASE);
       if (!response.ok && WP_API_BASE !== FALLBACK_WP_API_BASE) {
         // If primary returned non-ok (e.g. 404 or 500 on local), attempt fallback live host
-        const fallbackRes = await fetch(`${FALLBACK_WP_API_BASE}/wp-json/gotg/v1/${path}`, fetchOptions);
+        const fallbackRes = await request(FALLBACK_WP_API_BASE);
         if (fallbackRes.ok) {
           response = fallbackRes;
         }
       }
     } catch (networkErr) {
       if (WP_API_BASE !== FALLBACK_WP_API_BASE) {
-        response = await fetch(`${FALLBACK_WP_API_BASE}/wp-json/gotg/v1/${path}`, fetchOptions);
+        response = await request(FALLBACK_WP_API_BASE);
       } else {
         throw networkErr;
       }

@@ -123,7 +123,8 @@ this table and `frontend/.env.example` in the same PR.
 
 | Variable | Purpose | Example | Local | Preview | Staging | Production | Secret |
 |---|---|---|---|---|---|---|---|
-| `WP_API_BASE_URL` | WordPress origin for `gotg/v1` requests. No trailing slash. | `https://cms.grillonthegreen.com` | ✅ | ✅ | ✅ | ✅ | No |
+| `WP_API_BASE_URL` | WordPress URL for `gotg/v1` requests, including any subdirectory. No trailing slash. Each request times out after 10 seconds. | `https://cms.grillonthegreen.com` | ✅ | ✅ | ✅ | ✅ | No |
+| `NEXT_PUBLIC_WORDPRESS_URL` | WordPress URL for media, readable in the browser. Same value as `WP_API_BASE_URL`; may include a subdirectory. Uploads load from here, so new media needs no frontend deploy. | `https://cms.grillonthegreen.com` | ✅ | ✅ | ✅ | ✅ | No |
 | `NEXT_PUBLIC_SITE_URL` | Canonical frontend origin, used for canonicals, sitemap, and JSON-LD | `https://grillonthegreen.com` | ✅ | ✅ | ✅ | ✅ | No |
 | `PREVIEW_SECRET` | Shared secret validating WordPress preview links | `<generate: openssl rand -hex 32>` | ✅ | ✅ | ✅ | ✅ | **Yes** |
 | `REVALIDATE_SECRET` | Shared secret authenticating WordPress revalidation webhooks | `<generate: openssl rand -hex 32>` | ✅ | ➖ | ✅ | ✅ | **Yes** |
