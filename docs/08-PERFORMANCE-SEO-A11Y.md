@@ -421,7 +421,7 @@ import type { MetadataRoute } from 'next';
 import { fetchEndpoint } from '@/lib/api';
 import type { EventsResponse } from '@/types/api';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://example.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.grillonthegreensimi.com';
 
 export const revalidate = 3600;
 
@@ -969,9 +969,9 @@ for (const route of ROUTES) {
 
 ### 5.4 Accessibility statement
 
-`/accessibility` is published at launch and states: the conformance target
-(WCAG 2.1 AA), the date of the most recent audit, known limitations, and a
-contact route for reporting a barrier (phone and email). It is reviewed
-annually.
+`/accessibility` states the standard being worked towards (WCAG 2.1 AA), the
+date of the most recent audit, known limitations, and a contact route for
+reporting a barrier (phone and email). It is reviewed annually.
 
-`[NEEDS CLIENT INPUT] The reporting contact email — DP-18.`
+It must not say the site conforms until the screen-reader tests in
+`15-ACCESSIBILITY-REMEDIATION.md` §4 have been completed by a person.

@@ -203,8 +203,8 @@ upcoming event. A slug not present returns `notFound()`.
 
 | Slug | Purpose | Data source | Notes |
 |---|---|---|---|
-| `/privacy-policy` | Required by GA4 use and CCPA | Hardcoded MDX in the frontend repo | `[NEEDS CLIENT INPUT]` — client legal review required before launch |
-| `/accessibility` | Public accessibility statement, conformance level, contact for issues | Hardcoded MDX | Drafted by build team |
+| `/privacy-policy` | Required by GA4 use and CCPA | Hardcoded in `frontend/src/app/privacy-policy/page.tsx` | `[NEEDS CLIENT INPUT]` — client legal review required before launch |
+| `/accessibility` | Public accessibility statement, conformance level, contact for issues | Hardcoded in `frontend/src/app/accessibility/page.tsx` | Drafted by build team |
 
 Legal pages are hardcoded rather than CMS-managed: they change under legal
 review, not editorial workflow, and version control is the appropriate audit

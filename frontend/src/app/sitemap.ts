@@ -4,11 +4,9 @@ import { SITE_URL } from '@/lib/seo';
 
 /*
  * Sitemap — 08-PERFORMANCE-SEO-A11Y.md §4.3. Absolute production URLs from
- * NEXT_PUBLIC_SITE_URL. Only routes that currently resolve are listed: the five
- * built top-level pages. 08 also lists /privacy-policy, /accessibility, and the
- * /events/[slug] detail URLs — those routes are not built yet, so they are
- * omitted rather than advertising 404s to crawlers. Add them (and re-enable an
- * events fetch for the detail URLs) when those routes ship.
+ * NEXT_PUBLIC_SITE_URL. Only routes that currently resolve are listed. 08 also
+ * lists the /events/[slug] detail URLs — those are not built yet, so they are
+ * omitted rather than advertising 404s to crawlers.
  */
 
 export const revalidate = 3600;
@@ -47,6 +45,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/privacy-policy`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.1,
+    },
+    {
+      url: `${SITE_URL}/accessibility`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.1,
     },
   ];
 }

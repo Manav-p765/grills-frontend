@@ -1127,6 +1127,15 @@ keyless placeholder panel that is itself the directions link, never a broken
 
 ---
 
+### `LegalPage`
+
+Purpose: Plain reading layout for `/privacy-policy` and `/accessibility`.
+
+Anatomy: `PageShell` > `PageHeader` > one `<section>` per entry, each labelled by
+its own `<h2>`. `LegalLink` and `LegalList` style links and bullets inside a
+section body. Server Component. Content is in the route file, not the CMS;
+`_global` comes from the contact endpoint.
+
 ### `PageHeader`
 
 ```ts
