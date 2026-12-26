@@ -49,7 +49,9 @@ const escape = (value) =>
   String(value)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 
 const price = (variants) =>
   variants
@@ -88,6 +90,7 @@ const { site, location } = menu._global;
 
 const html = `<!doctype html>
 <html lang="en-US"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file:; style-src 'unsafe-inline'">
 <title>${escape(site.name)} Menu</title>
 <style>
   @page { size: Letter; margin: 0.3in 0.45in; }
