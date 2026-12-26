@@ -27,10 +27,15 @@ something, it is marked `[ASSUMPTION]`.
 | 10 | [10-ENVIRONMENTS-DEPLOYMENT.md](10-ENVIRONMENTS-DEPLOYMENT.md) | Environment matrix, variable registry, local setup, CI/CD, rollback, backups, DNS cutover, and the SQLite→MySQL parity analysis |
 | 11 | [11-PROJECT-PLAN.md](11-PROJECT-PLAN.md) | Nine phases, a 99.25-day backlog with estimates and dependencies, a 17-item risk register, the deferred Phase 2 admin scope, and the content migration plan |
 | 12 | [12-GLOSSARY-DECISIONS.md](12-GLOSSARY-DECISIONS.md) | Glossary, plus 26 Architecture Decision Records covering every significant choice |
+| 13 | [13-REFERENCE-SITE-ANALYSIS.md](13-REFERENCE-SITE-ANALYSIS.md) | Analysis of the reference sites that informed the design |
+| 14 | [14-CLIENT-FEEDBACK-CHANGES.md](14-CLIENT-FEEDBACK-CHANGES.md) | Changes requested in the client's design review |
+| 15 | [15-ACCESSIBILITY-REMEDIATION.md](15-ACCESSIBILITY-REMEDIATION.md) | Findings from the December 2026 accessibility report, with fixes and verification |
 | — | [README.md](README.md) | This index |
 
-Backend repository policy lives in `C:\Users\manav\Studio\grills\AGENTS.md` and
-is not duplicated here. Its Rule 3 reflects ADR-0024 and its Rule 5 reflects ADR-0025.
+Backend code lives in `cms/` in this repository. Older documents refer to a
+separate repository at `C:\Users\manav\Studio\grills`, which is no longer used.
+Its `AGENTS.md` was not carried over; ADR-0024 and ADR-0025 record the rules that
+still apply.
 
 ---
 
@@ -50,7 +55,7 @@ is not duplicated here. Its Rule 3 reflects ADR-0024 and its Rule 5 reflects ADR
 
 | Order | Document |
 |---|---|
-| 6 | `C:\Users\manav\Studio\grills\AGENTS.md` — backend repository rules |
+| 6 | `12-GLOSSARY-DECISIONS.md` ADR-0024 and ADR-0025 — backend rules |
 | 7 | `03-CONTENT-MODEL.md` — in full. It is authoritative and code must match it exactly. |
 | 8 | `04-API-CONTRACT.md` §1–§4 and §6 — transport rules, shared types, and shaping rules |
 | 9 | `07-CODING-STANDARDS.md` §1.2, §7.2, §8.3, §11.12 — backend structure, error handling, PHPCS, and the raw-object anti-pattern |
@@ -92,7 +97,7 @@ is not duplicated here. Its Rule 3 reflects ADR-0024 and its Rule 5 reflects ADR
 | Building a component | 06 §0 → 06 (your component) → 05 → 07 §5, §11 |
 | Building a route | 02 → 04 §5 → 06 §6 → 08 §4 |
 | Fixing a performance regression | 08 §1, §2, §3 → 01 §7 |
-| Fixing an accessibility issue | 08 §5 → 06 (the component's a11y contract) → 05 §9 |
+| Fixing an accessibility issue | 15 → 08 §5 → 06 (the component's a11y contract) → 05 §9 |
 | Wiring an integration | 09 → 09 §13 (the failure matrix is the acceptance criteria) |
 | Deploying | 10 §5, §7 |
 | Understanding why something is the way it is | 12 Part 2 |
