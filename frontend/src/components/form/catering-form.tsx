@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { submitCatering } from '@/actions/submit-catering';
+import { FormError } from '@/components/form/field';
 import { Heading } from '@/components/primitives/heading';
 import { EVENTS_CATERING_PHONE_DISPLAY, EVENTS_CATERING_PHONE_HREF } from '@/lib/site-contact';
 
@@ -47,7 +48,10 @@ export function CateringForm(): ReactNode {
         </div>
 
         {result?.status === 'error' && result.message ? (
-          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 text-sm">
+          <div
+            role="alert"
+            className="p-4 rounded-xl bg-danger-subtle border border-danger text-danger text-sm"
+          >
             {result.message}
           </div>
         ) : null}
@@ -61,12 +65,17 @@ export function CateringForm(): ReactNode {
               type="text"
               id="name"
               name="name"
+              autoComplete="name"
+              aria-invalid={result?.fieldErrors?.name ? true : undefined}
+              aria-describedby={
+                result?.fieldErrors?.name ? 'name-error' : undefined
+              }
               required
               placeholder="John Doe"
               className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
             {result?.fieldErrors?.name ? (
-              <span className="text-xs text-red-600">{result.fieldErrors.name}</span>
+              <FormError id="name-error">{result.fieldErrors.name}</FormError>
             ) : null}
           </div>
 
@@ -78,12 +87,17 @@ export function CateringForm(): ReactNode {
               type="tel"
               id="phone"
               name="phone"
+              autoComplete="tel"
+              aria-invalid={result?.fieldErrors?.phone ? true : undefined}
+              aria-describedby={
+                result?.fieldErrors?.phone ? 'phone-error' : undefined
+              }
               required
               placeholder="805-000-0000"
               className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
             {result?.fieldErrors?.phone ? (
-              <span className="text-xs text-red-600">{result.fieldErrors.phone}</span>
+              <FormError id="phone-error">{result.fieldErrors.phone}</FormError>
             ) : null}
           </div>
         </div>
@@ -97,12 +111,17 @@ export function CateringForm(): ReactNode {
               type="email"
               id="email"
               name="email"
+              autoComplete="email"
+              aria-invalid={result?.fieldErrors?.email ? true : undefined}
+              aria-describedby={
+                result?.fieldErrors?.email ? 'email-error' : undefined
+              }
               required
               placeholder="john@example.com"
               className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
             {result?.fieldErrors?.email ? (
-              <span className="text-xs text-red-600">{result.fieldErrors.email}</span>
+              <FormError id="email-error">{result.fieldErrors.email}</FormError>
             ) : null}
           </div>
 
