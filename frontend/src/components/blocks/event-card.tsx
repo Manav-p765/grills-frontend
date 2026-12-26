@@ -71,7 +71,7 @@ export function EventCard({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-bold border',
                 isLineDancing
-                  ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30'
+                  ? 'bg-sky-500/10 text-sky-700 border-sky-500/30'
                   : 'bg-brand-primary/10 text-brand-primary border-brand-primary/20',
               )}
             >
@@ -80,7 +80,7 @@ export function EventCard({
             </span>
           ) : null}
           {!event.isTicketed ? (
-            <span className="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200">
               Free Admission · No Cover
             </span>
           ) : null}

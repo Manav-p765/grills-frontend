@@ -133,7 +133,7 @@ export function HoursTable({ hours }: HoursTableProps): ReactNode {
                     'font-semibold text-caption uppercase px-2 py-0.5 rounded tracking-wide shrink-0',
                     exception.isClosed
                       ? 'bg-danger/10 text-danger border border-danger/20'
-                      : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20'
+                      : 'bg-amber-500/10 text-amber-700 border border-amber-500/20'
                   )}
                 >
                   {exceptionHoursLabel(exception)}

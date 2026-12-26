@@ -336,7 +336,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                               isFridayOrSaturday
                                 ? 'text-brand-primary bg-brand-primary/10 font-black'
                                 : isWednesday && dayEvents.length > 0
-                                  ? 'text-sky-600 dark:text-sky-400 bg-sky-500/15 font-black'
+                                  ? 'text-sky-600 bg-sky-500/15 font-black'
                                   : 'text-ink'
                             }`}
                           >
@@ -345,7 +345,7 @@ export function MonthCalendar({ events }: MonthCalendarProps): ReactNode {
                           {dayEvents.length > 0 ? (
                             <span
                               className={`text-[10px] uppercase font-bold flex items-center gap-1 ${
-                                isDayLineDancingOnly ? 'text-sky-600 dark:text-sky-400' : 'text-amber-600'
+                                isDayLineDancingOnly ? 'text-sky-600' : 'text-amber-600'
                               }`}
                             >
                               <span
