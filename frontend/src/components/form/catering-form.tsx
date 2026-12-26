@@ -63,7 +63,7 @@ export function CateringForm(): ReactNode {
               name="name"
               required
               placeholder="John Doe"
-              className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+              className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
             {result?.fieldErrors?.name ? (
               <span className="text-xs text-red-600">{result.fieldErrors.name}</span>
@@ -80,7 +80,7 @@ export function CateringForm(): ReactNode {
               name="phone"
               required
               placeholder="805-000-0000"
-              className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+              className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
             {result?.fieldErrors?.phone ? (
               <span className="text-xs text-red-600">{result.fieldErrors.phone}</span>
@@ -99,7 +99,7 @@ export function CateringForm(): ReactNode {
               name="email"
               required
               placeholder="john@example.com"
-              className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+              className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
             {result?.fieldErrors?.email ? (
               <span className="text-xs text-red-600">{result.fieldErrors.email}</span>
@@ -115,7 +115,7 @@ export function CateringForm(): ReactNode {
               id="date"
               name="date"
               required
-              className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+              className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             />
           </div>
         </div>
@@ -129,7 +129,7 @@ export function CateringForm(): ReactNode {
               id="guests"
               name="guests"
               required
-              className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+              className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             >
               <option value="">Select count...</option>
               <option value="10-25">10 – 25 Guests</option>
@@ -147,7 +147,7 @@ export function CateringForm(): ReactNode {
               id="type"
               name="type"
               required
-              className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+              className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
             >
               <option value="">Select type...</option>
               <option value="Golf Tournament">Golf Tournament</option>
@@ -168,7 +168,7 @@ export function CateringForm(): ReactNode {
             name="notes"
             rows={4}
             placeholder="Special requests, favorite smoked meats, preferred timing..."
-            className="w-full px-4 py-3 rounded-lg border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
+            className="w-full px-4 py-3 rounded-lg border border-border-interactive bg-surface focus:outline-none focus:ring-2 focus:ring-brand-primary text-ink"
           />
         </div>
 

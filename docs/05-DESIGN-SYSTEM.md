@@ -137,8 +137,8 @@ more saturated so that an "Open now" pill does not read as a brand chip.
 | Token | Value | Usage | Contrast on surface |
 |---|---|---|---|
 | `--color-border` | `#D2CDC7` | Default card and input borders | 1.55:1 — decorative only |
-| `--color-border-strong` | `#A5ABA3` | Input borders, table rules, focus-adjacent boundaries | 2.28:1 |
-| `--color-border-interactive` | `#6C7F76` | Borders that convey component boundaries (checkbox, radio) | 4.00:1 on cream, 3.28:1 on sand — passes AA non-text 3:1 on both |
+| `--color-border-strong` | `#A5ABA3` | Table rules and dividers. Not for form fields: below the 3:1 minimum | 2.28:1 |
+| `--color-border-interactive` | `#6C7F76` | Borders that convey component boundaries (every form field) | 4.00:1 on cream, 3.28:1 on sand — passes AA non-text 3:1 on both |
 | `--color-border-inverse` | `#577268` | Rules on `--color-surface-inverse` (footer divider) | 2.09:1 vs green — decorative divider, not a component boundary |
 | `--color-focus-ring` | `#111111` | Focus indicator, outer ring | 17.75:1 on cream, 14.54:1 on sand |
 | `--color-focus-ring-halo` | `#F9F8F2` | Focus indicator, inner halo | 10.31:1 on brand green, 4.40:1 on accent red |

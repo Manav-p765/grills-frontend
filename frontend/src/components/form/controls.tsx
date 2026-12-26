@@ -28,11 +28,11 @@ function controlClasses(hasError: boolean): string {
   return cn(
     'w-full rounded-md bg-surface-raised px-3 py-2 font-body text-body text-ink',
     'transition-colors placeholder:text-ink-subtle',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-interactive focus-visible:border-border-interactive',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:border-focus',
     'disabled:bg-surface-sunken disabled:text-ink-subtle',
     hasError
       ? 'border-2 border-danger'
-      : 'border border-border-strong',
+      : 'border border-border-interactive',
   );
 }
 
@@ -178,7 +178,7 @@ export function Checkbox({
         defaultChecked={defaultChecked}
         className={cn(
           'mt-1 size-5 shrink-0 rounded-sm border bg-surface-raised accent-brand',
-          hasError ? 'border-2 border-danger' : 'border-border-strong',
+          hasError ? 'border-2 border-danger' : 'border-border-interactive',
         )}
         {...rest}
       />

@@ -1539,8 +1539,8 @@ export interface CheckboxProps {
 
 | State | Treatment |
 |---|---|
-| default | `--color-surface-raised` background, 1px `--color-border-strong`, `--radius-md`, 44px min height |
-| focus | Global focus ring; border becomes `--color-border-interactive` |
+| default | `--color-surface-raised` background, 1px `--color-border-interactive` (at least 3:1, WCAG 1.4.11), `--radius-md`, 44px min height |
+| focus | 2px ring and border in `--color-focus-ring` |
 | filled | No visual change |
 | error | 2px `--color-danger` border plus the `FormError` message. Border colour alone is never the only error signal. |
 | disabled | `--color-surface-sunken` background, `--color-ink-subtle` text, `aria-disabled` |
