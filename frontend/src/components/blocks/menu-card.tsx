@@ -91,7 +91,11 @@ export function MenuCard({
             <div className="flex items-center gap-2">
               <span className="font-bold text-ink group-hover:text-brand-primary transition-colors">
                 <Heading level={headingLevel} visualLevel="h4">
-                  {showRawNotice ? <span aria-hidden="true">*</span> : null}
+                  {showRawNotice ? (
+                    <span aria-hidden="true" className="font-body">
+                      *
+                    </span>
+                  ) : null}
                   {item.name}
                 </Heading>
               </span>
