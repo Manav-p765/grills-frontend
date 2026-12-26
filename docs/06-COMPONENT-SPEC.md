@@ -810,7 +810,8 @@ Anatomy: `Section` > `Container` > heading > horizontal item row > optional
 
 Responsive: horizontal scroll-snap row below `md` showing ~1.2 cards to signal
 overflow; `Grid` of 3 at `md`; `Grid` of 3 with larger cards at `lg`. Maximum 6
-items enforced server-side.
+items enforced server-side. Every card is the same height: rows share one height
+at `md` and up, and cards stretch to fill it with the footer line at the bottom.
 
 Accessibility: the scroll container is `tabindex="0"` with
 `role="group"` and `aria-label="Featured menu items"` so keyboard users can
@@ -836,13 +837,12 @@ export interface EventsPreviewProps {
 }
 ```
 
-Anatomy: `Section` > `Container` > heading > `Grid` (3 columns) of `EventCard`
-(`variant="preview"`) > optional `LinkButton` to `/events`.
+Anatomy: `Section` > `Container` > heading and `LinkButton` to `/events` > two
+columns: a month calendar, and a list of `EventCard` (`variant="list"`).
 
-Responsive: the `Grid` is one column below `sm`, two at `sm`, three at `lg` —
-the standard `Grid columns={3}` behaviour. Each `EventCard` is the `preview`
-variant, which stacks its date block, image, and details for the three-across
-layout.
+Responsive: one column below `lg`, calendar first. At `lg` and up the calendar is
+`position: sticky` below the header, so it stays in view while the event list
+scrolls with the page.
 
 Accessibility:
 - Heading is `level={2}`, wired to the `Section` through `ariaLabelledBy`.

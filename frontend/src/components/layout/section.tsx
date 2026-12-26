@@ -16,7 +16,8 @@ import { cn } from '@/lib/cn';
  * `watermark` puts one of the client's supporting brand graphics behind the
  * band as texture. The section becomes the positioning context and clips the
  * overflow, so a watermark can bleed past the edge without adding a horizontal
- * scrollbar. Content is not wrapped in an extra element — it keeps its own
+ * scrollbar. It uses `clip`, not `hidden`: `hidden` creates a scroll container,
+ * which stops `position: sticky` children from following the page. Content is not wrapped in an extra element — it keeps its own
  * stacking above the decoration through `relative` on the children wrapper.
  */
 
@@ -58,7 +59,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={ariaLabelledBy}
-      className={cn(TONE[tone], decorated && 'relative overflow-hidden')}
+      className={cn(TONE[tone], decorated && 'relative overflow-clip')}
       style={style}
     >
       {decorated ? (

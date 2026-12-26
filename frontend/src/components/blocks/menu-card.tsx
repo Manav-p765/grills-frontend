@@ -57,14 +57,14 @@ export function MenuCard({
       className={cn(
         'group flex flex-col justify-between gap-4 rounded-2xl border transition-all duration-300',
         variant === 'featured'
-          ? 'border-border/80 bg-surface-raised p-5 shadow-md hover:shadow-2xl hover:border-brand-primary/60 hover:-translate-y-1'
+          ? 'h-full border-border/80 bg-surface-raised p-5 shadow-md hover:shadow-2xl hover:border-brand-primary/60 hover:-translate-y-1'
           : 'border-border bg-surface p-4 hover:border-brand-primary/40 hover:shadow-md'
       )}
     >
       {/* Featured Variant: Full top banner image with smooth hover zoom */}
       {variant === 'featured' && Boolean(item.image?.src) && item.image ? (
-        <div className="relative aspect-16-10 w-full overflow-hidden rounded-xl bg-surface-sunken shadow-sm">
-          <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="relative aspect-3-2 w-full overflow-hidden rounded-xl bg-surface-sunken shadow-sm">
+          <div className="relative h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
             <Image
               image={item.image}
               fill

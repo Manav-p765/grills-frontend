@@ -75,13 +75,13 @@ export function FeaturedMenuRow({
             tabIndex={0}
             className="overflow-x-auto pb-2 md:overflow-visible md:pb-0"
           >
-            <ul className="flex snap-x snap-mandatory gap-6 md:grid md:grid-cols-3">
+            <ul className="flex snap-x snap-mandatory gap-6 md:grid md:auto-rows-fr md:grid-cols-3">
               {block.items.map((item, index) => (
                 <li
                   key={item.id}
                   className="shrink-0 basis-4/5 snap-start sm:basis-3/5 md:basis-auto"
                 >
-                  <AnimatedReveal delay={Math.min(index * 0.1, 0.4)}>
+                  <AnimatedReveal className="h-full" delay={Math.min(index * 0.1, 0.4)}>
                     <MenuCard item={item} variant="featured" headingLevel={3} />
                   </AnimatedReveal>
                 </li>

@@ -135,8 +135,11 @@ export function EventsPreview({
 
           {/* Main 2-Column Content: Mini Calendar Snippet (Left) + Upcoming Lineup (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Mini Calendar Snippet Widget */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            {/* Left Column: calendar stays in view while the schedule scrolls (lg+) */}
+            <div
+              className="lg:sticky lg:col-span-5 flex flex-col gap-4"
+              style={{ top: 'calc(var(--header-height) + var(--space-10))' }}
+            >
               <AnimatedReveal delay={0.1}>
                 <div className="rounded-2xl border border-border/80 bg-surface-raised p-6 shadow-md transition-shadow hover:shadow-lg">
                   {/* Calendar Widget Top */}
