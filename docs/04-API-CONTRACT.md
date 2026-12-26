@@ -1422,7 +1422,16 @@ function gotg_register_rest_routes() {
 add_action( 'rest_api_init', 'gotg_register_rest_routes' );
 
 /**
- * Allows anonymous reads, but requires edit capability for preview requests.
+ * Whether the current user may read unpublished content.
+ *
+ * @return bool Whether preview is permitted.
+ */
+function gotg_rest_can_preview() {
+	return current_user_can( 'edit_others_pages' ) && current_user_can( 'read_private_pages' );
+}
+
+/**
+ * Allows anonymous reads, but requires an editor for preview requests.
  *
  * @param WP_REST_Request $request Incoming request.
  * @return bool|WP_Error True when permitted, WP_Error otherwise.
@@ -1432,7 +1441,7 @@ function gotg_rest_permission( WP_REST_Request $request ) {
 		return true;
 	}
 
-	if ( current_user_can( 'edit_posts' ) ) {
+	if ( gotg_rest_can_preview() ) {
 		return true;
 	}
 
@@ -1514,7 +1523,10 @@ Webhook implementation: `10-ENVIRONMENTS-DEPLOYMENT.md` §6.
    `Authorization: Basic` header built from `WP_PREVIEW_USER` and
    `WP_PREVIEW_APP_PASSWORD`.
 5. WordPress `gotg_rest_permission` authenticates the Application Password and
-   the shaper substitutes the draft revision for the published post.
+   the shaper substitutes the draft revision for the published post. The user
+   must be an Editor or Administrator: preview requires `edit_others_pages` and
+   `read_private_pages`, plus `edit_post` on each unpublished page or event. The
+   `WP_PREVIEW_USER` account therefore needs the Editor role.
 6. `frontend/src/app/preview/exit/route.ts` calls `draftMode().disable()`.
 
 ### 9.2 Preview route handler

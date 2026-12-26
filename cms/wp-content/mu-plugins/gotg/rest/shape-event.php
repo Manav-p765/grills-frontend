@@ -135,6 +135,10 @@ function gotg_get_upcoming_events( $timezone, $limit = 50, $preview = false ) {
 	$upcoming = array();
 
 	foreach ( $posts as $post ) {
+		if ( 'publish' !== $post->post_status && ! current_user_can( 'edit_post', $post->ID ) ) {
+			continue;
+		}
+
 		$end = (string) get_post_meta( $post->ID, '_gotg_end_datetime', true );
 
 		if ( '' === $end || $end < $now ) {

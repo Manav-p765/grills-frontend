@@ -97,7 +97,19 @@ add_action( 'rest_api_init', function() {
 
 
 /**
- * Allows anonymous reads, but requires edit capability for preview requests.
+ * Whether the current user may read unpublished content.
+ *
+ * Contributors and authors hold `edit_posts`, so that capability is too weak:
+ * a preview exposes other people's drafts. Editors and administrators pass.
+ *
+ * @return bool Whether preview is permitted.
+ */
+function gotg_rest_can_preview() {
+	return current_user_can( 'edit_others_pages' ) && current_user_can( 'read_private_pages' );
+}
+
+/**
+ * Allows anonymous reads, but requires an editor for preview requests.
  *
  * Published content is public and read-only, so the permitted answer for a
  * normal request is an unconditional true — stated here rather than omitted, so
@@ -113,7 +125,7 @@ function gotg_rest_permission( WP_REST_Request $request ) {
 		return true;
 	}
 
-	if ( current_user_can( 'edit_posts' ) ) {
+	if ( gotg_rest_can_preview() ) {
 		return true;
 	}
 
@@ -135,7 +147,7 @@ function gotg_rest_permission( WP_REST_Request $request ) {
  * @return bool Whether draft content should be included.
  */
 function gotg_rest_is_preview( WP_REST_Request $request ) {
-	return (bool) $request->get_param( 'preview' ) && current_user_can( 'edit_posts' );
+	return (bool) $request->get_param( 'preview' ) && gotg_rest_can_preview();
 }
 
 /**
@@ -189,6 +201,14 @@ function gotg_rest_get_page( $slug, WP_REST_Request $request ) {
 				$slug
 			),
 			array( 'status' => 404 )
+		);
+	}
+
+	if ( 'publish' !== $pages[0]->post_status && ! current_user_can( 'edit_post', $pages[0]->ID ) ) {
+		return new WP_Error(
+			'gotg_preview_forbidden',
+			__( 'You cannot preview this page.', 'gotg' ),
+			array( 'status' => 403 )
 		);
 	}
 
