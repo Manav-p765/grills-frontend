@@ -140,7 +140,7 @@ export default async function MenuPage(): Promise<ReactNode> {
                     View Complete One-Page PDF Menu
                   </h2>
                   <p className="text-body-sm text-ink-muted">
-                    Prefer our classic printed paper menu? Open or download the complete menu directly on your phone.
+                    Prefer a menu you can print or save? Open the complete menu as a PDF.
                   </p>
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default async function MenuPage(): Promise<ReactNode> {
                     Need a printable copy of the menu?
                   </h3>
                   <p className="text-body-sm text-ink-muted">
-                    Download the high-resolution menu PDF to keep on your device.
+                    Download the menu PDF to keep on your device.
                   </p>
                 </div>
                 <LinkButton
