@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { submitCatering } from '@/actions/submit-catering';
@@ -36,7 +36,19 @@ export function CateringForm(): ReactNode {
 
   return (
     <div className="bg-surface-raised rounded-2xl p-8 border border-border shadow-md">
-      <form action={formAction} className="flex flex-col gap-5">
+      <form
+        action={formAction}
+        onSubmit={(event) => {
+          // React clears a form after its action runs. Submitting by hand keeps
+          // what the visitor typed when there is an error to correct.
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          startTransition(() => {
+            formAction(data);
+          });
+        }}
+        className="flex flex-col gap-5"
+      >
         <Heading level={3} visualLevel="h3">
           Catering Inquiry Form
         </Heading>

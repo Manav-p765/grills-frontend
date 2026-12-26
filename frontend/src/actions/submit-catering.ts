@@ -65,7 +65,7 @@ export async function submitCatering(
   if (Object.keys(fieldErrors).length > 0) {
     return {
       status: 'error',
-      message: 'Please fill in all required fields.',
+      message: 'Please correct the fields marked below.',
       fieldErrors,
     };
   }
