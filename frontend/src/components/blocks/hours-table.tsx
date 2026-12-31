@@ -50,14 +50,12 @@ const STANDARD_CLOSURES: HoursException[] = [
   },
   {
     date: '2026-12-31',
-    label: "New Year's Eve",
-    isClosed: false,
-    opens: '06:00',
-    closes: '18:00',
+    label: "New Year's Eve - closed for rain",
+    isClosed: true,
   },
   {
     date: '2027-01-01',
-    label: "New Year's Day",
+    label: "New Year's Day - closed for rain",
     isClosed: true,
   },
 ];
