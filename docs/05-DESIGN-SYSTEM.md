@@ -374,6 +374,7 @@ padding, margin, and gap.
 | `--header-height` | `64px` | Mobile |
 | `--header-height-desktop` | `80px` | `md` and up |
 | `--mobile-cta-bar-height` | `64px` | Persistent bottom call bar; body gets matching bottom padding below `md` |
+| `--announcement-bar-height` | set at runtime | Published by `AnnouncementBar` from its own measured height, and removed when the bar is dismissed or absent. Has no authored value: the copy wraps to two or three lines on narrow viewports, so a fixed height would under- or overshoot. Read only by the Home header, which is `fixed` over the hero and drops by this much while the page is unscrolled; every consumer must supply the `0px` fallback |
 | `--hero-height` | `min(72svh, 560px)` | `Hero` band min-height; steps to `min(80svh, 680px)` at `md` and `min(84svh, 760px)` at `lg`. `svh` avoids a jump as mobile chrome shows/hides (06-COMPONENT-SPEC.md §Hero) |
 
 ---

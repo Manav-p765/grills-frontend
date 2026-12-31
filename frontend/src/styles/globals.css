@@ -177,6 +177,23 @@ body {
   transition: transform var(--duration-base) ease;
 }
 
+/* The Home header is fixed over the hero, so an announcement bar in normal
+ * flow above it would sit underneath. The bar publishes its measured height as
+ * --announcement-bar-height while it is mounted; the header drops by that much
+ * until the page scrolls, after which it returns to the top and the bar has
+ * scrolled out of view anyway. Dismissing the bar removes the property, so the
+ * fallback of 0px restores the original position with no JavaScript in here. */
+header[data-variant='transparent'][data-scrolled='false'] {
+  top: var(--announcement-bar-height, 0px);
+}
+
+/* The dismiss control sits on the announcement bar's dark red, where
+ * IconButton's ghost hover (sand) would leave a near-white glyph on a light
+ * fill. Unlayered, so it outranks that utility without !important. */
+.gotg-announcement-dismiss:hover {
+  background-color: color-mix(in srgb, var(--color-ink-inverse) 15%, transparent);
+}
+
 /* The fixed bottom CTA bar reserves space so it never overlaps page content,
  * below md only (where the bar is shown). */
 .gotg-has-mobile-bar {

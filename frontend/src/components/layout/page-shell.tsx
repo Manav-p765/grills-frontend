@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Logo } from '@/components/brand/logo';
 import { Container } from '@/components/layout/container';
+import { AnnouncementBar } from '@/components/navigation/announcement-bar';
 import { MobileCtaBar } from '@/components/navigation/mobile-cta-bar';
 import { MobileNav } from '@/components/navigation/mobile-nav';
 import { PrimaryNav } from '@/components/navigation/primary-nav';
@@ -31,8 +32,9 @@ import type { GlobalData } from '@/types/api';
  * Client Components; the rest of the shell stays a Server Component. `main`
  * carries .gotg-has-mobile-bar so the fixed bar never overlaps content.
  *
- * Still deferred: AnnouncementBar (only when global.announcement !== null; null
- * here).
+ * AnnouncementBar sits above the header and renders only when
+ * global.announcement !== null, so a site-wide notice reaches every route
+ * without the individual pages having to opt in.
  */
 
 export interface PageShellProps {
@@ -75,6 +77,9 @@ export function PageShell({
   return (
     <>
       <SkipLink />
+      {sanitizedGlobal.announcement !== null ? (
+        <AnnouncementBar announcement={sanitizedGlobal.announcement} />
+      ) : null}
       <SiteHeader variant={isHome ? 'transparent' : 'solid'}>
         <Container as="div">
           <div className="flex items-center justify-between gap-4">
